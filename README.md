@@ -194,6 +194,11 @@ The theme, chips, action rows, empty states and key hints come from
 change the library, tag it, then `tools/sync-ui.sh <tag>`. `tests/unit.sh`
 fails if the vendored copy was edited by hand.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) and the
+[Releases](https://github.com/Loafer19/omarchy-throttle/releases) page.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

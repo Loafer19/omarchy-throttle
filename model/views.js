@@ -107,7 +107,7 @@ function connectionRows(cfg, status) {
   return [
     { kind: "rate", app: "", field: "downMbit", title: "Download", value: clampMbit(c.downMbit) },
     { kind: "rate", app: "", field: "upMbit", title: "Upload", value: clampMbit(c.upMbit) },
-    { kind: "note", title: "Caps everything on " + where + ", on top of any per-app caps." }
+    { kind: "note", title: "Caps everything on " + where + ", on top of any per-app caps" }
   ]
 }
 
@@ -119,7 +119,7 @@ function addRows(cfg, traffic) {
   for (var j = 0; j < c.length; j++)
     rows.push({ kind: "candidate", proc: c[j].proc, title: c[j].full, down: c[j].down, up: c[j].up, conns: c[j].conns })
   if (c.length === 0)
-    rows.push({ kind: "note", title: traffic ? "Nothing new online right now." : "Measuring…" })
+    rows.push({ kind: "note", title: traffic ? "Nothing new online right now" : "Measuring…" })
   rows.push({ kind: "section", title: "By name", caption: "as in ps -o comm" })
   rows.push({ kind: "addfield", title: "Process name" })
   return rows
