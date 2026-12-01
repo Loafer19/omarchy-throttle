@@ -182,7 +182,10 @@ request; the netns end-to-end test stays local.
 The screenshots are rendered offscreen with made-up data, never from a real
 session: `tools/render-previews.sh` (needs `qs` and the Omarchy shell) runs the
 real `Panel.qml` / `BarWidget.qml` against `tests/preview/FakeStore.qml`, so no
-interface, app or traffic from your machine ends up in the images.
+interface, app or traffic from your machine ends up in the images. The offscreen
+`KeyboardPanel` stand-in and the render plumbing come from the vendored
+yoyo-ui kit (`vendor/yoyo-ui/preview/`); only the harness QML and the fake
+store live in `tests/preview/`.
 
 Keep logic in `model/*.js` with a test next to the others and the QML
 declarative. QML imports the module it needs (`import "model/apps.js" as
@@ -193,6 +196,15 @@ The theme, chips, action rows, empty states and key hints come from
 `vendor/yoyo-ui/` (pinned in `vendor/yoyo-ui/VERSION`). Don't edit it here:
 change the library, tag it, then `tools/sync-ui.sh <tag>`. `tests/unit.sh`
 fails if the vendored copy was edited by hand.
+
+## Releasing
+
+Releases are automatic. To ship a change: bump `version` in `manifest.json`,
+add a `## vX.Y.Z` section on top of [CHANGELOG.md](CHANGELOG.md) (move the
+`## Unreleased` entries into it) and merge to `master`.
+[`release.yml`](.github/workflows/release.yml) then tags that commit `vX.Y.Z`
+and publishes a GitHub release with the section as its notes. A push whose
+version is already tagged releases nothing, and nothing is tagged by hand.
 
 ## Changelog
 

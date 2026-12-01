@@ -7,6 +7,8 @@ Changed:
 - Drop trailing periods from two panel notes: the Connection cap explanation
   and the empty “Online now” line on Limits › Add.
 - This changelog.
+- Releases are cut automatically from the version in `manifest.json` and this file (`.github/workflows/release.yml`).
+- Preview rendering uses the shared kit vendored in `vendor/yoyo-ui/preview/` (omarchy-yoyo-ui v0.4.0): the offscreen `KeyboardPanel` stub and the render helpers are no longer copied into `tests/preview/`.
 
 ## v1.2.7
 
